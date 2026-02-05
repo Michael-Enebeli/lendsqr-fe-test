@@ -1,0 +1,135 @@
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #fff;
+  overflow-y: scroll;
+  border-right: 1px solid #DFE3E6;
+  
+
+  .logo {
+    img {
+      width: 150px;
+      display: block;
+      margin-bottom: 30px;
+      padding: 25px;
+    }
+  }
+
+  .menu {
+    list-style: none;
+    padding: 0;
+
+    .menu-section {
+      font-size: 12px;
+      font-weight: bold;
+      color: #545F7D;
+      margin: 20px 0 10px 0;
+      text-transform: uppercase;
+      padding: 10px;
+      padding-left: 20px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 5px;
+      cursor: pointer;
+      color: #213F7D;
+      font-size: 14px;
+      border-radius: 5px;
+      padding: 15px;
+
+      &:hover {
+        background: #FBFBFB;
+      }
+
+      .icon {
+        font-size: 16px;
+      }
+
+      .icon-left {
+        font-size: 14px;
+      }
+
+      .icon-right {
+        margin-left: auto;
+        font-size: 14px;
+      }
+        &.active {
+     background: rgba(57, 205, 204, 0.2);
+    border-left: 3px solid #39CDCC;
+  }
+    }
+
+    .switch-org {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      border-radius: 5px;
+      color: #213F7D;
+
+      &:hover {
+        background: #FBFBFB;
+      }
+
+      .icon-left {
+        font-size: 14px;
+      }
+
+      .icon-right {
+        margin-left: auto;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+/* DESKTOP FIXED */
+/* ===== MOBILE BEHAVIOR ===== */
+@media (max-width: 1023px) {
+
+  .sidebar {
+    position: fixed;
+     top: 0;
+    left: 0;
+
+    /* START HIDDEN WITH TRANSFORM */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    height: 100vh;
+    width: 240px;
+    background: #fff;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+  }
+
+  .sidebar-overlay {
+    display: none;
+  }
+}
+

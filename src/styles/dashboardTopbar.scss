@@ -1,0 +1,162 @@
+/* ================================================= */
+/* =============== MOBILE FIRST (DEFAULT) ========== */
+/* ================================================= */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background: white;
+  width: 100%;
+  color: #213F7D;
+  margin-top: 2vw;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 8px;
+  border: 1px solid #DFE3E6;
+  width: 250px;
+  transition: border 0.3s ease;
+}
+
+.search-icon {
+  background: #39CDCC;
+  color: white;
+  padding: 7px 15px;
+  border-radius: 0 5px 5px 0;
+}
+
+/* ===== RIGHT SECTION ===== */
+.right-section {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-evenly;
+  gap: 0;
+}
+
+.right-section .docs {
+  text-decoration: underline;
+}
+
+.right-section .bell {
+  font-size: 30px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.profile img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.profile i {
+  margin-left: 5px;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ===== MOBILE SEARCH ===== */
+.desktop-search {
+  display: none;
+}
+
+.mobile-search {
+  display: flex;
+  background: white;
+  padding: 20px 0;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.mobile-search input {
+  flex: 1;
+  padding: 7px 15px;
+  border: 0.5px solid #213F7D;
+  border-radius: 4px 0 0 4px;
+  transition: border 0.3s ease;
+}
+
+.desktop-search input::placeholder,
+.mobile-search input::placeholder {
+  color: rgba(84, 95, 125, 0.7);
+}
+
+.desktop-search input:focus,
+.mobile-search input:focus {
+  border: 1.5px solid #213F7D;
+  outline: none;
+}
+
+
+.mobile-search .search-icon {
+  background: #39CDCC;
+  color: white;
+  padding: 7px 15px;
+  border-radius: 0 5px 5px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================================================= */
+/* ================= DESKTOP ≥1024px =============== */
+/* ================================================= */
+
+@media (min-width: 1024px) {
+
+  .topbar {
+    padding: 10px 20px;
+  }
+
+  /* Show desktop search */
+  .desktop-search {
+    display: flex;
+  }
+
+  /* Hide mobile search */
+  .mobile-search {
+    display: none;
+  }
+
+  .search-bar {
+    margin-left: 20px;
+  }
+
+  /* Hide hamburger on desktop */
+  .hamburger {
+    display: none;
+  }
+
+  .right-section {
+    width: auto;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-right: 20px;
+  }
+
+
+  .right-section .bell {
+    margin-left: 30px;
+  }
+
+  .profile img {
+    margin-left: 20px;
+  }
+}

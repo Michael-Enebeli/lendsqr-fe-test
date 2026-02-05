@@ -1,0 +1,159 @@
+// ===== VARIABLES =====
+$primary: #213F7D;
+$secondary: #39CDCC;
+$text: #545F7D;
+$border: #DFE3E6;
+$white: #FFFFFF;
+$bg: #FBFBFB;
+
+$tablet: 768px;
+$desktop: 1024px;
+
+// ===== LOGIN STYLES =====
+.login-container {
+  min-height: 100vh;
+  background: $white;
+
+  .logo {
+    img {
+      height: 32px;
+      margin: 20px;
+    }
+  }
+
+  .login-content {
+    .login-box {
+      background: $white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 50px;
+
+      h1 {
+        color: $primary;
+        font-size: 22px;
+      }
+
+      p {
+        color: $text;
+        margin: 20px 0 40px 0;
+      }
+
+      .input-group {
+        margin-bottom: 14px;
+
+        label {
+          display: block;
+          font-size: 14px;
+          margin-bottom: 4px;
+          color: $text;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid $border;
+          border-radius: 5px;
+
+          &:focus {
+            outline: none;
+            border-color: $secondary;
+          }
+
+          &::placeholder {
+            color: $text;
+            opacity: 0.4;
+          }
+        }
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: $secondary;
+        color: $white;
+        border: none;
+        border-radius: 5px;
+        margin-top: 6px;
+        
+      }
+
+      .forgot-password {
+        display: block;
+        margin: 20px 0;
+        color: $secondary;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        
+      }
+    }
+
+    .login-image {
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  .password-wrapper {
+    position: relative;
+
+    input {
+      padding-right: 60px;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      color: $secondary;
+    }
+  }
+
+  .error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+  }
+}
+
+// ===== MEDIA QUERIES =====
+@media (min-width: $desktop) {
+  .login-container {
+    padding: 24px;
+
+    .logo {
+      img {
+        height: 32px;
+        margin: 20px;
+      }
+    }
+
+    .login-content {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-around;
+
+      .login-box {
+        padding: 30px;
+        margin-right: 60px;
+        width: 70%;
+        margin-bottom: 0;
+      }
+
+      .login-image {
+        img {
+          max-width: 70%;
+          margin-left: 60px;
+        }
+      }
+    }
+  }
+}
