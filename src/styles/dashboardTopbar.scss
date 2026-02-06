@@ -24,6 +24,7 @@
   border: 1px solid #DFE3E6;
   width: 250px;
   transition: border 0.3s ease;
+  cursor: auto;
 }
 
 .search-icon {
@@ -91,6 +92,7 @@
   border: 0.5px solid #213F7D;
   border-radius: 4px 0 0 4px;
   transition: border 0.3s ease;
+  cursor: auto;
 }
 
 .desktop-search input::placeholder,

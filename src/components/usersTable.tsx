@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { getUsers } from "../services/userService";
 import "../styles/usersTable.scss";
-import { BsThreeDotsVertical } from "react-icons/bs";
+import UserActionsMenu from "../components/userActionsMenu";
 import { GoFilter } from "react-icons/go";
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
+import UsersFilter from "../components/usersFilter";
 
 interface User {
   organization: string;
@@ -21,13 +22,16 @@ const UsersTable = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
-  const total = users.length;           // 500
+  const total = users.length;
   const totalPages = Math.ceil(total / perPage);
 
   const start = (currentPage - 1) * perPage;
   const end = start + perPage;
+  const [showFilter, setShowFilter] = useState(false);
+  const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
 
-  const visibleUsers = users.slice(start, end);
+  const visibleUsers = filteredUsers.slice(start, end);
+  const [activeMenuIndex, setActiveMenuIndex] = useState<number | null>(null);
 
 
 
@@ -35,6 +39,7 @@ const UsersTable = () => {
     getUsers()
       .then(data => {
         setUsers(data);
+        setFilteredUsers(data);
         setLoading(false);
       })
       .catch(err => {
@@ -43,6 +48,49 @@ const UsersTable = () => {
       });
   }, []);
 
+  const applyFilter = (values: any) => {
+    let result = [...users];
+
+    if (values.organization) {
+      result = result.filter(
+        u => u.organization === values.organization
+      );
+    }
+
+    if (values.username) {
+      result = result.filter(u =>
+        u.username
+          .toLowerCase()
+          .includes(values.username.toLowerCase())
+      );
+    }
+
+    if (values.email) {
+      result = result.filter(u =>
+        u.email.toLowerCase().includes(values.email.toLowerCase())
+      );
+    }
+
+    if (values.phone) {
+      result = result.filter(u =>
+        u.phone.includes(values.phone)
+      );
+    }
+
+    if (values.status) {
+      result = result.filter(
+        u => u.status === values.status
+      );
+    }
+
+    setFilteredUsers(result);
+    setCurrentPage(1);
+  };
+
+  const resetFilter = () => {
+    setFilteredUsers(users);
+  };
+
 
 
   if (loading) return <p className="loading">Loading users...</p>;
@@ -50,34 +98,69 @@ const UsersTable = () => {
   return (
     <div className="dashboard">
 
+      {showFilter && (
+        <UsersFilter
+          onFilter={applyFilter}
+          onReset={resetFilter}
+          close={() => setShowFilter(false)}
+        />
+      )}
+
       <div className="table-wrapper">
         <div className="table-header">
-          <span>Organization <GoFilter /></span>
-          <span>Username <GoFilter /></span>
-          <span>Email <GoFilter /></span>
-          <span>Phone number <GoFilter /></span>
-          <span>Date joined <GoFilter /></span>
-          <span>Status <GoFilter /></span>
+          <span>
+            Organization
+            <GoFilter onClick={() => setShowFilter(!showFilter)} />
+          </span>
+
+          <span>Username <GoFilter onClick={() => setShowFilter(!showFilter)} /></span>
+          <span>Email <GoFilter onClick={() => setShowFilter(!showFilter)} /></span>
+          <span>Phone number <GoFilter onClick={() => setShowFilter(!showFilter)} /></span>
+          <span>Date joined <GoFilter onClick={() => setShowFilter(!showFilter)} /></span>
+          <span>Status <GoFilter onClick={() => setShowFilter(!showFilter)} /></span>
           <span></span>
         </div>
 
-        {visibleUsers.map((user, index) => (
-          <div className="table-row" key={index}>
-            <span>{user.organization}</span>
-            <span>{user.username}</span>
-            <span>{user.email}</span>
-            <span>{user.phone}</span>
-            <span>{user.dateJoined}</span>
+        {visibleUsers.length === 0 ? (
+          <div className="no-user">
+            <p>No user found for this filter</p>
 
-            <span className={`status ${user.status.toLowerCase()}`}>
-              {user.status}
-            </span>
-
-            <span className="actions">
-              <BsThreeDotsVertical />
-            </span>
+            <button
+              className="reset-btn"
+              onClick={() => {
+                resetFilter();
+                setCurrentPage(1);
+              }}
+            >
+              Reset Filter
+            </button>
           </div>
-        ))}
+        ) : (
+
+          visibleUsers.map((user, index) => (
+            <div className="table-row" key={index}>
+              <span>{user.organization}</span>
+              <span>{user.username}</span>
+              <span>{user.email}</span>
+              <span>{user.phone}</span>
+              <span>{user.dateJoined}</span>
+
+              <span className={`status ${user.status.toLowerCase()}`}>
+                {user.status}
+              </span>
+
+              <UserActionsMenu
+                user={user}
+                isOpen={activeMenuIndex === index}
+                setActive={() =>
+                  setActiveMenuIndex(activeMenuIndex === index ? null : index)
+                }
+                close={() => setActiveMenuIndex(null)}
+              />
+            </div>
+          ))
+        )}
+
       </div>
       <div className="pagination">
 

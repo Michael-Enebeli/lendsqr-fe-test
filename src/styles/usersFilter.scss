@@ -1,0 +1,69 @@
+.filter-panel {
+  position: absolute;
+  background: white;
+  width: 270px;
+  padding: 40px 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  z-index: 20;
+  margin-top: 75px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+ color: #545F7D;
+
+  label {
+    font-size: 12px;
+    color: #545f7d;
+  }
+
+  input, select {
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background: white;
+    color: #545F7D;
+  }
+  input::placeholder {
+     color: #545F7D;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    button {
+      flex: 1;
+      padding: 11px 8px;
+      border-radius: 4px;
+    }
+
+    .reset {
+      background: white;
+      border: 0.95px solid #545f7d;
+      color: #545F7D;
+    }
+
+    .filter {
+      background: #39cdcc;
+      border: none;
+      color: white;
+    }
+  }
+}.date-wrapper {
+  position: relative;
+
+  input {
+    width: 100%;
+    padding-right: 36px;   // space for icon
+  }
+
+  .calendar-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #545f7d;
+    cursor: pointer;
+  }
+}

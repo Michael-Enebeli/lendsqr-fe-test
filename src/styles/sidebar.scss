@@ -4,7 +4,7 @@
   background: #fff;
   overflow-y: scroll;
   border-right: 1px solid #DFE3E6;
-  
+
 
   .logo {
     img {
@@ -34,14 +34,14 @@
       align-items: center;
       gap: 10px;
       padding: 10px 5px;
-      cursor: pointer;
+      cursor: arrow;
       color: #213F7D;
       font-size: 14px;
       border-radius: 5px;
       padding: 15px;
 
-      &:hover {
-        background: #FBFBFB;
+        &:hover {
+        background: #f0f0f0;
       }
 
       .icon {
@@ -56,10 +56,11 @@
         margin-left: auto;
         font-size: 14px;
       }
-        &.active {
-     background: rgba(57, 205, 204, 0.2);
-    border-left: 3px solid #39CDCC;
-  }
+
+      &.active {
+        background: rgba(57, 205, 204, 0.2);
+        border-left: 3px solid #39CDCC;
+      }
     }
 
     .switch-org {
@@ -91,7 +92,7 @@
 
   .sidebar {
     position: fixed;
-     top: 0;
+    top: 0;
     left: 0;
 
     /* START HIDDEN WITH TRANSFORM */
@@ -114,7 +115,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0, 0, 0, 0.4);
     z-index: 999;
   }
 }
@@ -132,4 +133,3 @@
     display: none;
   }
 }
-

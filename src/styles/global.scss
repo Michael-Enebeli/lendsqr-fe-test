@@ -8,3 +8,19 @@
 body {
   font-family: 'Work Sans', sans-serif;
 }
+
+a,
+button,
+input,
+select {
+  cursor: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+ a,
+button,
+input,
+select {
+    cursor: pointer;
+  }
+}

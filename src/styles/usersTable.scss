@@ -1,12 +1,12 @@
 .dashboard {
   padding: 16px;
   background: #fbfbfb;
-   color: #545F7D;
+  color: #545F7D;
 
   /* ===== MOBILE SCROLL CONTAINER ===== */
   .table-wrapper {
     width: 100%;
-    overflow-x: auto;          // allows horizontal scroll
+    overflow-x: auto; // allows horizontal scroll
     -webkit-overflow-scrolling: touch;
   }
 
@@ -14,18 +14,17 @@
   .table-header,
   .table-row {
     display: grid;
-    grid-template-columns: 
-      minmax(140px, 2.5fr)   // organization
-      minmax(140px, 1.5fr)   // username
-      minmax(180px, 2fr)   // email
+    grid-template-columns:
+      minmax(140px, 2.5fr) // organization
+      minmax(140px, 1.5fr) // username
+      minmax(180px, 2fr) // email
       minmax(150px, 2.5fr) // phone
       minmax(160px, 2.5fr) // date
-      minmax(120px, 1fr)
-      40px;  // status
+      minmax(120px, 1fr) 40px; // status
     padding: 15px;
     row-gap: 10px;
     font-size: 12px;
-    min-width: 900px;   // 🔥 keeps layout from squeezing on mobile
+    min-width: 900px; // 🔥 keeps layout from squeezing on mobile
   }
 
   .table-header {
@@ -41,7 +40,7 @@
     align-items: center;
     color: #545F7D;
     background: white;
- ;
+    ;
   }
 
   /* ===== STATUS TAGS ===== */
@@ -93,12 +92,19 @@
   }
 }
 
-.table-header svg {
-  font-size: 1.4rem;
-  transform: translateY(7px);
-  margin-left: 5px;
+.table-header {
+  svg {
+    font-size: 1.4rem;
+    transform: translateY(7px);
+    margin-left: 5px;
+  }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .table-header svg {
+    cursor: pointer;
+  }
+}
 
 .pagination {
   display: flex;
@@ -134,9 +140,7 @@
 
       &.active {
         color: #fff;
-          background: rgba(33, 63, 125, 1);
-
-;
+        background: rgba(33, 63, 125, 1);
       }
 
       &:disabled {
@@ -144,22 +148,48 @@
         cursor: not-allowed;
       }
     }
-  .arrow {
-    color:  black;
-    background: rgba(33, 63, 125, 0.3);
 
-  }
+    .arrow {
+      color: black;
+      background: rgba(33, 63, 125, 0.3);
+    }
+
     span {
       padding: 0 4px;
     }
   }
 }
 
-/* MOBILE */
 @media (max-width: 768px) {
   .pagination {
     flex-direction: column;
     gap: 30px;
     align-items: flex-start;
+  }
+}
+
+
+.no-user {
+  padding: 60px;
+  text-align: center;
+  color: #545f7d;
+  font-size: 18px;
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  .reset-btn {
+    background: #39cdcc;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+
+    &:hover {
+      opacity: 0.9;
+    }
   }
 }

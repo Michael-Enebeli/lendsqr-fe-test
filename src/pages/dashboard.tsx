@@ -2,7 +2,7 @@ import { useState } from "react";
 import Sidebar from "../components/sidebar";
 import UsersTable from "../components/usersTable";
 import DashboardTopbar from "../components/dashboardTopbar";
-import "../styles/DashboardLayout.scss";
+import "../styles/dashboardLayout.scss";
 import DashboardCards from "../components/dashboardCards";
 
 

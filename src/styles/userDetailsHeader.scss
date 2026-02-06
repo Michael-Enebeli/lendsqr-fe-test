@@ -1,0 +1,67 @@
+.user-details-header {
+  margin-bottom: 20px;
+
+  .back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2vw;
+    background: none;
+    border: none;
+    padding: 12px;
+    color: #213f7d;
+    font-size: 1.25rem;
+  }
+
+  .top-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #213f7d;
+      margin: 10px 20px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+
+      button {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .blacklist {
+        border: 1px solid #e4033b;
+        color: #e4033b;
+        background: white;
+      }
+
+      .activate {
+        border: 1px solid #39cdcc;
+        color: #39cdcc;
+        background: white;
+      }
+    }
+  }
+}
+
+/* ===== DESKTOP BEHAVIOR ===== */
+@media (min-width: 720px) {
+  .user-details-header {
+    .top-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 75px;
+
+      .actions {
+        margin-left: auto;   /* pushes to far right */
+      }
+    }
+  }
+}
