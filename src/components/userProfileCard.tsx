@@ -28,7 +28,6 @@ const UserProfileCard = ({ user }: Props) => {
 
   return (
     <div className="profile-card">
-      {/* ICON + NAME */}
       <div className="user-main">
         <div className="avatar">
           <LuUserRound />
@@ -40,14 +39,12 @@ const UserProfileCard = ({ user }: Props) => {
         </div>
       </div>
 
-      {/* TIER */}
       <div className="user-tier">
       <div className="tier">
         <p>User’s Tier</p>
         {renderStars()}
       </div>
 
-      {/* SALARY + BANK */}
       <div className="salary">
         <h4>{user.salary}</h4>
         <p>{user.bank}</p>

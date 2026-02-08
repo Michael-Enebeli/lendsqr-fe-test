@@ -1,0 +1,27 @@
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #545f7d;
+  background: none;
+  border: none;
+  margin-top: 125px;
+  font-size: 15px;
+
+  &:hover {
+    background: rgba(57, 205, 204, 0.06);
+    border-radius: 4px;
+  }
+
+  .logout-icon {
+    font-size: 18px;
+  }
+}
+
+.logout + small {
+   padding: 20px;
+   margin-top: 10px;
+   display: block;
+  color: #545f7d;
+}

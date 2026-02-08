@@ -11,22 +11,15 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-layout">
-
-      {/* SIDEBAR */}
       <Sidebar open={open} close={() => setOpen(false)} />
 
-      {/* RIGHT SIDE */}
       <div className="dashboard-right">
-
         <DashboardTopbar toggle={() => setOpen(!open)} />
-
         <div className="dashboard-main">
           <DashboardCards />
           <UsersTable />
         </div>
-
       </div>
-
     </div>
   );
 };

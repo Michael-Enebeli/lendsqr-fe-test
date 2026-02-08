@@ -24,12 +24,12 @@
 
   .active {
     color: #39cdcc;
-    border-bottom: 3px solid #39cdcc;
+    border-bottom: 3px solid #39CDCC;
     font-weight: 500;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1250px) {
   .details-tabs {
     overflow-x: visible;
     gap: 50px;

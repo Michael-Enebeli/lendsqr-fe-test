@@ -1,73 +1,199 @@
-# React + TypeScript + Vite
+# 🚀 Lendsqr Users Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend implementation of a User Management Dashboard built with **React, TypeScript and SCSS**, following the Lendsqr Figma design and requirements.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📌 Project Overview
 
-## React Compiler
+This application simulates a user management system that allows admins to:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- View a list of 500 users from a mock API  
+- Filter and search users  
+- View detailed information about each user  
+- Blacklist or activate users  
+- Navigate between dashboard and user details  
+- Persist selected user data using LocalStorage  
 
-## Expanding the ESLint configuration
+The project focuses on clean architecture, reusable components, and responsiveness.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧩 Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🔐 Authentication
+- Login page with form validation  
+- Redirects authenticated users to dashboard  
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 👥 Users Dashboard
+- Fetches **500 user records** from mock API  
+- Displays users in a table with:
+  - Organization  
+  - Username  
+  - Email  
+  - Phone number  
+  - Date joined  
+  - Status  
+
+### 🔍 Filtering System
+- Filter users by:
+  - Organization  
+  - Username  
+  - Email  
+  - Date  
+  - Phone number  
+  - Status  
+- Reset filter functionality  
+
+### 📄 Pagination
+- Dynamic page size selection  
+- Navigate between pages  
+- Mobile-friendly pagination layout  
+
+### ⚙️ User Actions Menu
+Each user row has an action menu:
+
+- View User  
+- Blacklist User  
+- Activate User  
+
+The menu opens relative to the clicked icon for better UX.
+
+### 👤 User Details Page
+Displays full user profile including:
+
+- Personal Information  
+- Education & Employment  
+- Socials  
+- Guarantor  
+
+Extra details are intelligently generated and stored in **LocalStorage**.
+
+### 📱 Responsive Design
+- Mobile-first layout  
+- Horizontal scroll for tabs on small screens  
+- Desktop layout optimized from 1024px  
+
+---
+
+## 🛠 Tech Stack
+
+- React  
+- TypeScript  
+- React Router  
+- SCSS  
+- React Icons  
+- LocalStorage  
+- Mock API  
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/michael-enebeli/lendsqr-fe-test.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the app
+
+```bash
+npm run dev
+```
+
+Open in browser:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🔗 API
+
+Users are loaded from a mock API containing 500 records.
+
+Example structure:
+
+```json
+{
+  "username": "Grace Effiom",
+  "email": "grace@gmail.com",
+  "phone": "07060780922",
+  "organization": "Lendsqr"
+}
+```
+
+---
+
+## 💾 Data Persistence
+
+When a user clicks **View User**:
 
 ```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+localStorage.setItem("selectedUser", JSON.stringify(user));
 ```
+
+The User Details page retrieves this and generates additional info such as:
+
+- BVN  
+- Salary  
+- Bank details  
+- Guarantor information  
+- Employment data  
+
+---
+
+## 🧠 Key Implementations
+
+### Dynamic User Details Generator
+
+Extra details are created dynamically to match the Figma design:
+
+- Random salary ranges  
+- Tier stars  
+- Bank account & bank name  
+- Realistic guarantor from predefined list  
+
+### Smart Actions Menu
+
+The three-dots menu uses element positioning so it appears beside the clicked user instead of a fixed location.
+
+---
+
+## 🚧 Limitations
+
+- No real backend authentication  
+- Blacklist/Activate actions are UI simulations  
+- Clearing LocalStorage resets generated details  
+
+---
+
+## 🌟 Future Improvements
+
+- Connect to real backend  
+- Add global search  
+- Persist blacklist status  
+- Improve accessibility  
+
+---
+
+## 👨‍💻 Author
+
+**Michael Enebeli**
+
+- Portfolio: https://www.michaelenebeli.com.ng  
+- GitHub: https://github.com/michael-enebeli  
+
+---
+
+## 📜 License
+
+This project was built for assessment purposes and is free to use.

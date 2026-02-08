@@ -2,21 +2,18 @@
   display: flex;
 }
 
-/* RIGHT SIDE CONTAINER */
 .dashboard-right {
   width: 100%;
   display: flex;
   flex-direction: column;
 }
 
-/* MAIN CONTENT */
 .dashboard-main {
-  padding: 20px;
+  padding: 20px 15px;
   background: #FBFBFB;
   min-height: 100vh;
 }
 
-/* ===== DESKTOP ===== */
 @media (min-width: 1024px) {
   .dashboard-right {
     margin-left: 240px;

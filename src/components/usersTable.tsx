@@ -170,7 +170,7 @@ const UsersTable = () => {
             value={perPage}
             onChange={(e) => {
               setPerPage(Number(e.target.value));
-              setCurrentPage(1);        // reset to page 1
+              setCurrentPage(1);     
             }}
           >
             {[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(num => (
@@ -218,7 +218,6 @@ const UsersTable = () => {
               </button>
             </>
           ) : (
-            /* AFTER INTERACTION – NORMAL SMART BEHAVIOR */
             [...Array(totalPages)].map((_, i) => {
               const page = i + 1;
 

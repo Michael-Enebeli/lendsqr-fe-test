@@ -1,6 +1,4 @@
 import axios from "axios";
-// REMOVE this line ↓
-// import { User } from "../types/user";
 
 export type User = {
   organization: string;

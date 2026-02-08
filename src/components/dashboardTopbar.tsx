@@ -9,10 +9,7 @@ interface Props {
 const DashboardTopbar = ({ toggle }: Props) => {
   return (
     <>
-      {/* ===== TOP ROW ===== */}
       <div className="topbar">
-
-        {/* DESKTOP SEARCH */}
         <div className="search-bar desktop-search">
           <input placeholder="Search for anything" />
           <div className="search-icon">
@@ -31,13 +28,10 @@ const DashboardTopbar = ({ toggle }: Props) => {
             </span>
           </div>
 
-          {/* HAMBURGER LAST */}
           <FiMenu className="hamburger" onClick={toggle} />
         </div>
-
       </div>
-
-      {/* ===== MOBILE ONLY SEARCH (NEW ONE) ===== */}
+      
       <div className="mobile-search">
         <input placeholder="Search for anything" />
         <div className="search-icon">

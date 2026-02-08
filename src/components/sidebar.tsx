@@ -1,6 +1,5 @@
 
 import { FiChevronDown, FiBriefcase, FiFileText} from "react-icons/fi";
-
 import { ImHome } from "react-icons/im";
 import { HiUsers } from "react-icons/hi2";
 import { FaUsers } from "react-icons/fa6";
@@ -14,8 +13,8 @@ import { FaUserGear } from "react-icons/fa6";
 import { VscGraph } from "react-icons/vsc";
 import { LuSettings2, LuCircleDivide } from "react-icons/lu";
 import { TbReportSearch } from "react-icons/tb";
-
 import "../styles/sidebar.scss";
+import Logout from "./logout";
 
 interface Props {
   open: boolean;
@@ -148,6 +147,7 @@ const Sidebar = ({ open, close }: Props) => {
           </li>
 
         </ul>
+        <Logout />
       </aside>
     </>
   );

@@ -32,7 +32,6 @@ const UserActionsMenu = ({ user, isOpen, setActive, close }: Props) => {
     }
   }, [isOpen]);
 
-  // Close when clicked outside
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
       if (
@@ -50,18 +49,16 @@ const UserActionsMenu = ({ user, isOpen, setActive, close }: Props) => {
 
   const handleViewUser = () => {
 
-  // 1. Check if detailed version already exists
   const key = `user_${user.username}`;
   let savedDetails = localStorage.getItem(key);
 
-  // 2. If NOT exist → generate it
+
   if (!savedDetails) {
     const newDetails = generateUserDetails(user);
     localStorage.setItem(key, JSON.stringify(newDetails));
     savedDetails = JSON.stringify(newDetails);
   }
 
-  // 3. Store for details page
   localStorage.setItem("selectedUser", savedDetails);
 
   close();

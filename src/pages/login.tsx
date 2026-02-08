@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/Login.scss";
+import "../styles/login.scss";
 import { useNavigate } from "react-router-dom";
 import { validateLogin } from "../utils/login/loginValidation";
 import type { LoginErrors } from "../utils/login/loginValidation";
@@ -19,13 +19,10 @@ const Login = () => {
     const result = validateLogin(email, password);
     setErrors(result);
 
-    // If no errors → continue login
     if (Object.keys(result).length === 0) {
       navigate("/dashboard");
     }
   };
-
-  // Clear errors as user types
   const handleEmailChange = (value: string) => {
     setEmail(value);
     setErrors((prev) => ({ ...prev, email: undefined }));
@@ -38,13 +35,11 @@ const Login = () => {
 
   return (
     <div className="login-container">
-      {/* LOGO */}
       <div className="logo">
         <img src="/images/logo.png" alt="Lendsqr Logo" />
       </div>
 
       <div className="login-content">
-        {/* FORM SECTION */}
         <div className="login-box">
           <h1>Welcome!</h1>
           <p>Enter details to login.</p>
@@ -96,7 +91,6 @@ const Login = () => {
           </form>
         </div>
 
-        {/* SIDE IMAGE */}
         <div className="login-image">
           <img src="/images/login.png" alt="Login illustration" />
         </div>

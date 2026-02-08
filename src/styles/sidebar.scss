@@ -86,16 +86,12 @@
   }
 }
 
-/* DESKTOP FIXED */
-/* ===== MOBILE BEHAVIOR ===== */
 @media (max-width: 1023px) {
 
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-
-    /* START HIDDEN WITH TRANSFORM */
     transform: translateX(-100%);
     transition: transform 0.3s ease;
     height: 100vh;
@@ -120,7 +116,6 @@
   }
 }
 
-/* ===== DESKTOP ===== */
 @media (min-width: 1024px) {
   .sidebar {
     position: fixed;
