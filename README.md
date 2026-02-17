@@ -76,6 +76,31 @@ Extra details are intelligently generated and stored in **LocalStorage**.
 
 ---
 
+## 🧪 Testing
+
+This project includes **end-to-end testing using Cypress**, covering both **positive (happy path)** and **negative (error/edge case)** scenarios as required.
+
+### 🔧 Testing Tool
+- Cypress (E2E Testing)
+
+### ✅ Positive Scenario Tests
+
+The following successful user flows are tested:
+
+- User logs in with valid credentials and is redirected to the dashboard
+- Clicking "View User" navigates to the User Details page
+- User details render correctly from LocalStorage
+
+### ❌ Negative Scenario Tests
+
+The following error and edge cases are tested:
+
+- Login form shows validation errors when fields are empty
+- Accessing User Details without a selected user redirects to dashboard
+- Empty or missing LocalStorage data is handled gracefully
+
+---
+
 ## 🛠 Tech Stack
 
 - React  
