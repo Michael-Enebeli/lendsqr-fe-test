@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/login.scss";
+import "../styles/Login.scss";
 import { useNavigate } from "react-router-dom";
 import { validateLogin } from "../utils/login/loginValidation";
 import type { LoginErrors } from "../utils/login/loginValidation";
